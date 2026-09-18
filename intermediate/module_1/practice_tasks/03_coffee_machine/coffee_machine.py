@@ -19,30 +19,30 @@ then set up your wrapper function to accept arguments.
 def add_coffee(func):
     def wrapper(*args, **kwargs):
         if args[0] == 'tea':
-            print('You add a tea bag')
+            print('I add a tea bag')
         else:
-            print('You add ground coffee')
+            print('I add ground coffee')
         result = func(*args, **kwargs)
         return result
     return wrapper
 
 def add_water(func):
     def wrapper(*args, **kwargs):
-        print('You add water')
+        print('I add water')
         result = func(*args, **kwargs)
         return result
     return wrapper
 
 def add_milk(func):
     def wrapper(*args, **kwargs):
-        print('You add milk')
+        print('I add milk')
         result = func(*args, **kwargs)
         return result
     return wrapper
 
 def stir(func):
     def wrapper(*args, **kwargs):
-        print('You stir it all')
+        print('I stir it all')
         result = func(*args, **kwargs)
         return result
     return wrapper
