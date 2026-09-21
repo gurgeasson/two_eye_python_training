@@ -36,7 +36,7 @@ def favourite_things_2(*args, **kwargs):
         for i in args:
             print(f" {i}")
 
-
-favourite_things_2("chocolate", "videogames")
-favourite_things_2("chocolate", "videogames", First="holidays")
-favourite_things_2("chocolate", "videogames", First="holidays", Second="relaxing")
+if __name__ == '__main__':
+    favourite_things_2("chocolate", "videogames")
+    favourite_things_2("chocolate", "videogames", First="holidays")
+    favourite_things_2("chocolate", "videogames", First="holidays", Second="relaxing")
