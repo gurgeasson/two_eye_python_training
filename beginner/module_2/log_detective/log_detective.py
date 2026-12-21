@@ -7,7 +7,7 @@ import glob
 import os
 
 PROJECT_PATH = os.path.dirname(__file__)
-REPORT_FILE_PATH = os.path.join(PROJECT_PATH, "report/report.txt")
+REPORT_FILE_PATH = os.path.join(PROJECT_PATH, "report/report.log")
 
 KEYWORDS = ["error", "critical"]
 
@@ -89,7 +89,9 @@ def generate_report(results):
         print(f"File {results['file_name']} successfully processed and results saved to {REPORT_FILE_PATH}")
 
 create_new_file(REPORT_FILE_PATH)
-for file in glob.glob("*.txt"):
-    generate_report(process_log_file(file))
+print(PROJECT_PATH)
+for file in glob.glob("*.txt", root_dir=PROJECT_PATH):
+    file_path = os.path.join(PROJECT_PATH, file)
+    generate_report(process_log_file(file_path))
 
 input("press 'enter' to continue...")
