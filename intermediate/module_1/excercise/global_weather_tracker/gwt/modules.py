@@ -31,3 +31,6 @@ class WeatherTracker:
 
     def update_weather(self, city, weather_report):
         self.records[city] = WeatherRecord(temperature = weather_report["temperature"], condition = weather_report["condition"], humidity = weather_report["humidity"])
+
+if __name__ == '__main__':
+    print("why are you running this module?")
