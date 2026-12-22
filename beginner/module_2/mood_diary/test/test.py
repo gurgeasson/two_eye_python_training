@@ -3,12 +3,22 @@ import os
 
 class TestDiaryEntryFile(unittest.TestCase):
 
-    def setUp(self):
+    #this setUp only runs once
+    @classmethod
+    def setUpClass(self):
         self.NAME= "Nemo"
         self.MOOD = "not too bad"
-        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), "../mood_diary" , "2025-10-30.txt")
+        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), "../code" , "2025-10-30.txt")
         with open(TESTDATA_FILENAME, "r", encoding="utf-8") as file:
             self.testdata = file.read()
+
+    #this setUp runs before each test class
+    '''def setUp(self):
+        self.NAME= "Nemo"
+        self.MOOD = "not too bad"
+        TESTDATA_FILENAME = os.path.join(os.path.dirname(__file__), "../code" , "2025-10-30.txt")
+        with open(TESTDATA_FILENAME, "r", encoding="utf-8") as file:
+            self.testdata = file.read()'''
 
     def tearDown(self):
         pass
